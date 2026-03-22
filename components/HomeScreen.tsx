@@ -27,7 +27,7 @@ export default function HomeScreen() {
       }),
     );
 
-    router.push(`/room/${roomId}`);
+    router.push(`/room/${roomId}?host=true`);
   };
 
   return (

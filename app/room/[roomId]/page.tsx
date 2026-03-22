@@ -1,4 +1,4 @@
-import { PokerRoom } from "@/components/poker-room";
+import { PokerRoom } from "@/components/poker/poker-room";
 
 export default async function RoomPage({
   params,
