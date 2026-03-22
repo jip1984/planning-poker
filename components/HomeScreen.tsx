@@ -2,10 +2,13 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Plus, ArrowRight } from "lucide-react";
 
 function generateRoomCode() {
   return Math.random().toString(36).slice(2, 8);
+}
+
+function generateUserId() {
+  return `u${Date.now()}`;
 }
 
 export default function HomeScreen() {
@@ -13,21 +16,31 @@ export default function HomeScreen() {
 
   const handleCreateRoom = () => {
     const roomId = generateRoomCode();
+    const userId = generateUserId();
+
+    localStorage.setItem(
+      "poker-user",
+      JSON.stringify({
+        roomId,
+        userId,
+        userName: "Host",
+      }),
+    );
+
     router.push(`/room/${roomId}`);
   };
 
   return (
     <main className="min-h-screen bg-slate-100 flex items-center justify-center p-6">
       <div className="w-full max-w-xl">
-        {/* HEADER */}
         <div className="flex flex-col items-center text-center">
-          <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-3xl bg-slate-900 shadow-sm">
+          <div className="mb-6 w-full overflow-hidden rounded-3xl shadow-md">
             <Image
-              src="/pokerchip.png"
-              alt="Poker chip"
-              width={64}
-              height={64}
-              className="object-contain"
+              src="/planning.png"
+              alt="Poker planning hero"
+              width={800}
+              height={450}
+              className="w-full object-cover"
               priority
             />
           </div>
@@ -41,21 +54,13 @@ export default function HomeScreen() {
           </p>
         </div>
 
-        {/* CARD */}
         <div className="mt-10 rounded-3xl">
           <button
+            type="button"
             onClick={handleCreateRoom}
-            className="flex w-full items-center justify-between rounded-2xl bg-slate-900 px-6 py-6 text-left text-white transition hover:bg-slate-800"
+            className="flex w-full cursor-pointer items-center justify-center rounded-2xl bg-slate-900 px-6 py-6 text-white transition hover:bg-slate-800"
           >
-            <div className="flex items-center gap-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
-                <Plus className="h-5 w-5" />
-              </div>
-
-              <span className="text-2xl font-semibold">Create a Room</span>
-            </div>
-
-            <ArrowRight className="h-6 w-6" />
+            <span className="text-2xl font-semibold">Create a Room</span>
           </button>
         </div>
       </div>
